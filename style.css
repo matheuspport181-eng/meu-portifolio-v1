@@ -1,0 +1,95 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* HEADER */
+header {
+    background-color: #2d2d2d;
+    padding: 16px;
+    position: sticky;
+    top: 0;
+}
+
+header ul {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    list-style: none;
+}
+
+header a {
+    color: #f0f0f0;
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+}
+
+header a:hover {
+    color: #6db88a;
+}
+
+/* SOBRE MIM */
+#sobremim {
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+#sobremim img {
+   
+
+.card p {
+    font-size: 14px;
+    color: #aaa;
+    padding: 0 16px 16px;
+    line-height: 1.5;
+}
+
+/* CONTATO */
+#contato {
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+#contato h3 {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #6db88a;
+}
+
+#contato a {
+    color: #6db88a;
+    font-size: 18px;
+}
+
+/* FOOTER */
+footer {
+    padding: 24px;
+    background-color: #2d2d2d;
+    border-top: 1px solid #3a3a3a;
+}
+
+footer a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+footer a:hover {
+    color: #6db88a;
+}
