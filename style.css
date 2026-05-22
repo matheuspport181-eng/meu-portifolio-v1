@@ -1,95 +1,334 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --preto: #0d0d0d;
+  --preto-medio: #1a1a1a;
+  --preto-claro: #252525;
+  --marrom: #6b3a1f;
+  --marrom-claro: #9b5a2e;
+  --marrom-accent: #c47a3a;
+  --branco: #ac843a;
+  --branco-muted: #2e281f;
+  --borda: #2e2318;
 }
 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
 body {
-    background-color: #1a1a1a;
-    color: #f0f0f0;
-    font-family: Arial, sans-serif;
-    text-align: center;
+  background-color: var(--preto);
+  color: var(--branco);
+  font-family: 'Barlow', sans-serif;
+  cursor: crosshair;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.01) 2px, rgba(255,255,255,0.01) 4px);
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* HEADER */
 header {
-    background-color: #2d2d2d;
-    padding: 16px;
-    position: sticky;
-    top: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(13,13,13,0.95);
+  border-bottom: 2px solid var(--marrom);
+  padding: 0 2rem;
 }
 
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  color: var(--marrom-accent);
+}
+
+.logo span { color: var(--branco); }
+
 header ul {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    list-style: none;
+  display: flex;
+  gap: 36px;
+  list-style: none;
 }
 
 header a {
-    color: #f0f0f0;
-    text-decoration: none;
-    font-size: 15px;
-    letter-spacing: 0.05em;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--branco-muted);
+  text-decoration: none;
+  transition: color 0.2s;
 }
 
-header a:hover {
-    color: #6db88a;
-}
+header a:hover { color: var(--marrom-accent); }
 
-/* SOBRE MIM */
+/* HERO */
 #sobremim {
-    padding: 80px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 2rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(107,58,31,0.15) 0%, transparent 60%), var(--preto);
 }
 
-#sobremim img {
-   
+#sobremim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(107,58,31,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(107,58,31,0.07) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
 
-.card p {
-    font-size: 14px;
-    color: #aaa;
-    padding: 0 16px 16px;
-    line-height: 1.5;
+.tag-grove {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--marrom-accent);
+  background: rgba(107,58,31,0.15);
+  border: 1px solid var(--marrom);
+  padding: 6px 16px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+  display: inline-block;
+}
+
+.avatar-wrap {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--marrom);
+  border: 3px solid var(--marrom-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.avatar-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--marrom);
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+#sobremim h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--branco);
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+#sobremim h1 span {
+  color: var(--marrom-accent);
+  -webkit-text-stroke: 1px var(--marrom-accent);
+}
+
+#sobremim h2 {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--branco-muted);
+  position: relative;
+  z-index: 1;
+}
+
+.divider {
+  width: 60px;
+  height: 3px;
+  background: var(--marrom-accent);
+  margin: 28px auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* PROJETOS */
+#projetos {
+  padding: 80px 2rem;
+  background-color: var(--preto-medio);
+  border-top: 1px solid var(--borda);
+}
+
+.section-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--marrom-accent);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: var(--branco);
+  margin-bottom: 48px;
+}
+
+#cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: var(--preto-claro);
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  overflow: hidden;
+  width: 280px;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--marrom-accent);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--marrom);
+  box-shadow: 0 20px 40px rgba(107,58,31,0.2);
+}
+
+.card:hover::before { transform: scaleX(1); }
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  background: var(--marrom);
+  border-bottom: 1px solid var(--borda);
+  filter: grayscale(20%);
+  transition: filter 0.3s;
+}
+
+.card:hover img { filter: grayscale(0%); }
+
+.card-body { padding: 18px; }
+
+.card-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--marrom-accent);
+  margin-bottom: 6px;
+}
+
+.card-body h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  color: var(--branco);
+  margin-bottom: 8px;
+}
+
+.card-body p {
+  font-size: 13px;
+  color: var(--branco-muted);
+  line-height: 1.6;
 }
 
 /* CONTATO */
 #contato {
-    padding: 60px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
+  padding: 80px 2rem;
+  background-color: var(--preto);
+  border-top: 1px solid var(--borda);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-#contato h3 {
-    font-size: 13px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #6db88a;
+#contato p {
+  font-size: 16px;
+  color: var(--branco-muted);
+  margin-top: 16px;
 }
 
 #contato a {
-    color: #6db88a;
-    font-size: 18px;
+  color: var(--marrom-accent);
+  text-decoration: none;
+  font-weight: 600;
 }
+
+#contato a:hover { text-decoration: underline; }
 
 /* FOOTER */
 footer {
-    padding: 24px;
-    background-color: #2d2d2d;
-    border-top: 1px solid #3a3a3a;
+  background-color: var(--preto-medio);
+  border-top: 2px solid var(--marrom);
+  padding: 20px;
+  text-align: center;
 }
 
 footer a {
-    color: #aaa;
-    text-decoration: none;
-    font-size: 13px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  color: var(--branco-muted);
+  text-decoration: none;
+  transition: color 0.2s;
 }
 
-footer a:hover {
-    color: #6db88a;
+footer a:hover { color: var(--marrom-accent); }
+
+/* ANIMAÇÕES */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
+
+.tag-grove   { animation: fadeUp 0.5s ease both; animation-delay: 0.1s; }
+.avatar-wrap { animation: fadeUp 0.5s ease both; animation-delay: 0.2s; }
+#sobremim h1 { animation: fadeUp 0.5s ease both; animation-delay: 0.3s; }
+#sobremim h2 { animation: fadeUp 0.5s ease both; animation-delay: 0.4s; }
+.divider     { animation: fadeUp 0.5s ease both; animation-delay: 0.5s; }
